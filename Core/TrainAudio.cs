@@ -3,10 +3,8 @@ using OpenTK.Audio.OpenAL;
 
 namespace MyTrainJourney.Core;
 
-/// <summary>
-/// Simple OpenAL audio player for the train engine sound only.
-/// Volume (Gain) and speed (Pitch) scale directly with engine Throttle (0..1).
-/// </summary>
+// صوت الموتور بس بـ OpenAL
+// الصوت والسرعة بتاعته (Gain و Pitch) بيزيدوا ويقلوا حسب قوة الموتور Throttle
 public sealed class TrainAudio : IDisposable
 {
     private ALDevice _device;
@@ -58,12 +56,14 @@ public sealed class TrainAudio : IDisposable
     {
         if (!_initialized) return;
 
+        // لو الصوت مكتوم أو الموتور مقفول نطفي الصوت خالص
         if (IsMuted || throttle < 0.02f)
         {
             AL.Source(_engineSource, ALSourcef.Gain, 0f);
             return;
         }
 
+        // بنربط علو الصوت (Gain) وسرعته (Pitch) بقوة الموتور Throttle
         float t = Math.Clamp(throttle, 0f, 1f);
         AL.Source(_engineSource, ALSourcef.Gain, 0.20f + t * 0.75f);
         AL.Source(_engineSource, ALSourcef.Pitch, 0.70f + t * 0.75f);
@@ -71,6 +71,7 @@ public sealed class TrainAudio : IDisposable
 
     private static int LoadWavBuffer(string relativePath)
     {
+        // بتقرأ ملف WAV وتطلع منه الـ channels والـ sampleRate والبيانات وتبعتها لـ OpenAL
         string path = ResolveAudioPath(relativePath);
         using var fs = File.OpenRead(path);
         using var br = new BinaryReader(fs);

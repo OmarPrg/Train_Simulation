@@ -4,9 +4,7 @@ using OpenTK.Mathematics;
 
 namespace MyTrainJourney.Scene;
 
-/// <summary>
-/// Day/Night sky gradients, sun (no rays), moving clouds, moon, and stars.
-/// </summary>
+// السماء (نهار/ليل) + الشمس من غير أشعة + القمر والنجوم + 4 سحب بيلفوا بنفس السرعة والحجم
 public sealed class Sky : IDisposable
 {
     private const float WrapHalfWidth = 2.6f;
@@ -60,7 +58,8 @@ public sealed class Sky : IDisposable
             new Vector4(0.80f, 0.84f, 0.94f, 1.0f),
             segments: 36, filled: true);
 
-        // 5. النجوم (في ShapeMesh واحد بـ Points)
+        // 5. النجوم (كلهم في VAO/VBO واحد بنوع Points عشان يترسموا مرة واحدة)
+        // الرقم 42 ثابت عشان النجوم تطلع في نفس أماكنها كل مرة نفتح البرنامج
         var rng = new Random(42);
         var starData = new List<float>();
         for (int i = 0; i < 65; i++)
@@ -91,7 +90,7 @@ public sealed class Sky : IDisposable
 
     public void Update(float dt, float trainSpeed)
     {
-        // حركة السُحب (كلهم بنفس السرعة)
+        // السحب بتتحرك لوحدها شوية + حتة صغيرة من سرعة القطار، ولما تخرج شمال ترجع يمين
         for (int i = 0; i < _cloudPositions.Count; i++)
         {
             Vector2 pos = _cloudPositions[i];
@@ -110,6 +109,7 @@ public sealed class Sky : IDisposable
         shader.SetVector4("uColorTint", Vector4.One);
         shader.SetMatrix4("uModel", Matrix4.Identity);
 
+        // بالليل نرسم سماء الليل + النجوم + القمر، وفي النهار سماء النهار + الشمس
         if (IsNight)
         {
             _nightSkyMesh.Draw();

@@ -4,9 +4,7 @@ using OpenTK.Mathematics;
 
 namespace MyTrainJourney.Scene;
 
-/// <summary>
-/// Scrolling distant mountains, green hills, and static pine trees (no swaying).
-/// </summary>
+// الجبال والتلال والأشجار الثابتة (من غير تمايل) وكل طبقة ليها سرعة parallax مختلفة
 public sealed class Landscape : IDisposable
 {
     private const float TileWidth = 3.6f;
@@ -88,9 +86,11 @@ public sealed class Landscape : IDisposable
 
     public void Update(float move)
     {
+        // الجبال أبطأ حاجة (0.12) والتلال وسط (0.30) والشجر أسرع (0.70) عشان يعمل إحساس العمق (parallax)
         _mountainScroll = (_mountainScroll + move * 0.12f) % TileWidth;
         _hillScroll = (_hillScroll + move * 0.30f) % TileWidth;
 
+        // الأشجار تلف من الشمال لليمين لما تخرج بره الشاشة
         for (int i = 0; i < _treeXs.Count; i++)
         {
             _treeXs[i] -= move * 0.70f;
@@ -118,6 +118,7 @@ public sealed class Landscape : IDisposable
             _hillTileMesh.Draw();
         }
 
+        // بنكرر الشجرة الواحدة في كل مكان جوا _treeXs
         foreach (float x in _treeXs)
         {
             shader.SetMatrix4("uModel", Shapes.CreateModelMatrix2D(new Vector2(x, TrackRailY)));

@@ -4,9 +4,7 @@ using OpenTK.Mathematics;
 
 namespace MyTrainJourney.Scene;
 
-/// <summary>
-/// Steam locomotive + reusable Carriage instances + rotating spoked wheels.
-/// </summary>
+// القاطرة كلها + تكرار العربة من Carriage.cs + العجل الـ 6 اللي بيلفوا مع السرعة
 public sealed class SteamTrain : IDisposable
 {
     public const float RailY = Track.RailY;
@@ -180,6 +178,7 @@ public sealed class SteamTrain : IDisposable
 
     public void Update(float dt, float speed)
     {
+        // زاوية دوران العجل بتساوي المسافة اللي مشيها على نصف القطر (بالسالب عشان يلف لقدام مع اليمين)
         float distance = speed * dt;
         _wheelAngle -= distance / WheelRadius;
     }
@@ -202,6 +201,7 @@ public sealed class SteamTrain : IDisposable
         _domeMesh.Draw();
         _headlightNoseMesh.Draw();
 
+        // بالليل نسيب شباك الكابينة منور ونرسم مخروط النور الشفاف قدام الكشاف
         if (isNight)
         {
             shader.SetVector4("uColorTint", Vector4.One);

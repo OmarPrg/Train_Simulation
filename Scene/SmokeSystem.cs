@@ -3,10 +3,7 @@ using OpenTK.Mathematics;
 
 namespace MyTrainJourney.Scene;
 
-/// <summary>
-/// White steam smoke puffs rising from the chimney.
-/// Spawn rate, upward speed, and puff size scale directly with engine Throttle!
-/// </summary>
+// الدخان الأبيض اللي طالع من المدخنة — كثافته وحجمه وسرعته ماشيين مع قوة المحرك Throttle
 public sealed class SmokeSystem : IDisposable
 {
     private sealed class SmokePuff

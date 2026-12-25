@@ -1,11 +1,8 @@
 namespace MyTrainJourney.Scene;
 
-/// <summary>
-/// Pure Newtonian motion physics for the train (no OpenGL code here!):
-///   F_net = F_engine - F_brake - F_friction
-///   a     = F_net / (m_train + m_cargo)
-///   v     = v + a * dt
-/// </summary>
+// معادلات حركة القطار (قانون نيوتن التاني) - كلها حسابات C# عادية من غير OpenGL
+// القوة الصافية = قوة الموتور - الفرامل - (احتكاك الوزن + احتكاك القضيب + مقاومة الهواء)
+// العجلة = القوة الصافية / الكتلة الكلية  ،  والسرعة الجديدة = القديمة + العجلة * dt
 public sealed class TrainPhysics
 {
     public const float BaseTrainMass = 40f;    // وزن القطار فارغ (طن)

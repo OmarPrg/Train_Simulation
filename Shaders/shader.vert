@@ -1,15 +1,15 @@
 #version 330 core
 
-// Vertex attributes from VBO: position (location 0) + RGBA color (location 1)
+// كل نقطة جاية من الـ VBO فيها مكان (0) ولون (1)
 layout (location = 0) in vec3 aPosition;
 layout (location = 1) in vec4 aColor;
 
-// Matrices for transforming local shape coordinates -> world -> camera -> screen
+// مصفوفات التحويل: مكان الشكل -> مكان الكاميرا -> الشاشة
 uniform mat4 uModel;
 uniform mat4 uView;
 uniform mat4 uProjection;
 
-// Optional color tint multiplier (default vec4(1.0) = no change)
+// لون بنضربه في لون النقط عشان نغمق بالليل أو نغير الشفافية
 uniform vec4 uColorTint;
 
 out vec4 vColor;

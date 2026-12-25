@@ -3,9 +3,7 @@ using OpenTK.Mathematics;
 
 namespace MyTrainJourney.Core;
 
-/// <summary>
-/// Loads, compiles, and manages a GLSL shader program and its uniform variables.
-/// </summary>
+// الكلاس ده بيقرأ ملفات الـ GLSL ويشغلها على كارت الشاشة ويبعت لها الـ uniforms
 public sealed class Shader : IDisposable
 {
     public int Handle { get; }
@@ -15,6 +13,7 @@ public sealed class Shader : IDisposable
 
     public Shader(string vertexPath, string fragmentPath)
     {
+        // بنقرأ الكود بتاع الـ vertex والـ fragment ونترجمهم ونربطهم في program واحد
         string resolvedVert = ResolveRelativePath(vertexPath);
         string resolvedFrag = ResolveRelativePath(fragmentPath);
 
@@ -44,6 +43,7 @@ public sealed class Shader : IDisposable
         GL.DeleteShader(vertexShader);
         GL.DeleteShader(fragmentShader);
 
+        // بنخزن أماكن الـ uniforms في Dictionary عشان ما نسألش OpenGL كل فريم
         CacheUniformLocations();
     }
 

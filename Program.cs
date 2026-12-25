@@ -8,6 +8,7 @@ internal static class Program
 {
     private static void Main()
     {
+        // ده بس بيفتح النافذة ويحدد مقاسها وإصدار OpenGL 3.3
         var gameSettings = GameWindowSettings.Default;
         var nativeSettings = new NativeWindowSettings
         {
@@ -17,6 +18,7 @@ internal static class Program
             APIVersion = new Version(3, 3)
         };
 
+        // using عشان النافذة والـ GPU يتنضفوا لوحدهم لما تقفل
         using var window = new Game(gameSettings, nativeSettings);
         window.Run();
     }

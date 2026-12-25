@@ -3,10 +3,8 @@ using OpenTK.Mathematics;
 
 namespace MyTrainJourney.Core;
 
-/// <summary>
-/// Wraps an OpenGL VAO + VBO pair for a 2D shape with per-vertex RGBA colors.
-/// Vertex layout: [X, Y, Z, R, G, B, A] (7 floats per vertex).
-/// </summary>
+// الصندوق اللي بيشيل VAO و VBO بتوع أي شكل عشان ما نكررش كود OpenGL كل مرة
+// كل نقطة متخزنة 7 floats: [X, Y, Z, R, G, B, A]
 public sealed class ShapeMesh : IDisposable
 {
     public const int FloatsPerVertex = 7;
@@ -23,6 +21,7 @@ public sealed class ShapeMesh : IDisposable
         Primitive = primitive;
         VertexCount = vertexData.Length / FloatsPerVertex;
 
+        // بنعمل VAO و VBO على كارت الشاشة وننقل له أرقام النقط مرة واحدة
         Vao = GL.GenVertexArray();
         GL.BindVertexArray(Vao);
 
@@ -36,6 +35,7 @@ public sealed class ShapeMesh : IDisposable
 
         int stride = FloatsPerVertex * sizeof(float);
 
+        // بنقول لكارت الشاشة: المكان أول 3 أرقام من أول السطر، واللون 4 أرقام بعدهم
         GL.VertexAttribPointer(0, 3, VertexAttribPointerType.Float, false, stride, 0);
         GL.EnableVertexAttribArray(0);
 
@@ -61,9 +61,7 @@ public sealed class ShapeMesh : IDisposable
     }
 }
 
-/// <summary>
-/// Reusable 2D geometric shape builders and model matrix helper.
-/// </summary>
+// دوال مساعدة للدواير والبيضويات ومصفوفة التحريك/الدوران/التكبير
 public static class Shapes
 {
     public static ShapeMesh CreateCircle(
@@ -84,6 +82,7 @@ public static class Shapes
         int segments = 36,
         bool filled = true)
     {
+        // بنبني نقط الحافة بالـ cos و sin ونوصلهم بـ TriangleFan لو مليانة أو LineLoop لو إطار بس
         var data = new List<float>((segments + 2) * ShapeMesh.FloatsPerVertex);
 
         if (filled)
@@ -126,11 +125,13 @@ public static class Shapes
         Matrix4 rotMat = Matrix4.CreateRotationZ(rotationRadians);
         Matrix4 transMat = Matrix4.CreateTranslation(position.X, position.Y, 0f);
 
+        // الترتيب ده مهم: نكبر ونميل ونلف الأول عند الصفر، وبعدين ننقل لمكانه
         return scaleMat * shearMat * rotMat * transMat;
     }
 
     private static void AddVertex(List<float> buffer, Vector2 pos, Vector4 color)
     {
+        // بتحط الـ 7 أرقام بتوع النقطة الواحدة بالترتيب (X, Y, Z=0, R, G, B, A)
         buffer.Add(pos.X);
         buffer.Add(pos.Y);
         buffer.Add(0f);

@@ -4,9 +4,7 @@ using OpenTK.Mathematics;
 
 namespace MyTrainJourney.Scene;
 
-/// <summary>
-/// Meadow ground strip and static scrolling grass tufts (no swaying).
-/// </summary>
+// الأرض الخضراء والحشائش الثابتة (من غير تمايل) اللي بتجري مع القطار
 public sealed class Ground : IDisposable
 {
     private const float WrapHalfWidth = 3.2f;
@@ -17,6 +15,7 @@ public sealed class Ground : IDisposable
 
     public Ground()
     {
+        // مستطيل الأرض الخضراء اللي تحت السكة (متدرج من غامق لفاتح)
         float[] groundVertices =
         {
             -3.6f, -1.50f, 0.0f,  0.14f, 0.42f, 0.16f, 1.0f,
@@ -26,6 +25,7 @@ public sealed class Ground : IDisposable
         };
         _groundMesh = new ShapeMesh(groundVertices, PrimitiveType.TriangleStrip);
 
+        // حشيشة واحدة (3 مثلثات رفيعة) ثابتة من غير تمايل
         float[] grassVertices =
         {
             -0.018f, 0f, 0f,  0.12f, 0.46f, 0.20f, 1f,
@@ -42,6 +42,7 @@ public sealed class Ground : IDisposable
         };
         _grassMesh = new ShapeMesh(grassVertices, PrimitiveType.Triangles);
 
+        // نرص أماكن الحشائش من الشمال لليمين كل 0.45
         for (float x = -WrapHalfWidth; x <= WrapHalfWidth; x += 0.45f)
         {
             _grassXs.Add(x);
@@ -50,6 +51,7 @@ public sealed class Ground : IDisposable
 
     public void Update(float move)
     {
+        // الحشائش بتمشي شمال قريب من سرعة الفلنكات (0.95) وأول ما تخرج تلف ترجع يمين
         for (int i = 0; i < _grassXs.Count; i++)
         {
             _grassXs[i] -= move * 0.95f;
@@ -62,6 +64,7 @@ public sealed class Ground : IDisposable
 
     public void DrawBase(Shader shader, Vector4 tint)
     {
+        // بترسم الأرض نفسها (قبل السكة والقطار)
         shader.SetVector4("uColorTint", tint);
         shader.SetMatrix4("uModel", Matrix4.Identity);
         _groundMesh.Draw();
@@ -69,6 +72,7 @@ public sealed class Ground : IDisposable
 
     public void DrawGrass(Shader shader, Vector4 tint)
     {
+        // بترسم الحشائش قدام خالص (بعد القطار) في كل الأماكن اللي في القائمة
         shader.SetVector4("uColorTint", tint);
         foreach (float x in _grassXs)
         {

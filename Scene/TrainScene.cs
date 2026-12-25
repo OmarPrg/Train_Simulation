@@ -3,9 +3,7 @@ using OpenTK.Mathematics;
 
 namespace MyTrainJourney.Scene;
 
-/// <summary>
-/// Orchestrates all scene layers from back to front and connects train physics to world scrolling.
-/// </summary>
+// الملف ده بيرتب كل طبقات المشهد من ورا لقدام ويربط الفيزياء بالحركة والصوت والدخان
 public sealed class TrainScene : IDisposable
 {
     private readonly Shader _shader;
@@ -22,6 +20,7 @@ public sealed class TrainScene : IDisposable
 
     public TrainScene()
     {
+        // هنا بنعمل shader وباقي طبقات المشهد كلها مرة واحدة
         _shader = new Shader("Shaders/shader.vert", "Shaders/shader.frag");
         _sky = new Sky();
         _landscape = new Landscape();
@@ -56,14 +55,17 @@ public sealed class TrainScene : IDisposable
     {
         _shader.Use();
 
+        // بنظبط نسبة العرض للطول عشان الدواير (الشمس والعجل) ما تتمطش لما نكبر الشاشة
         float aspect = clientSize.Y > 0 ? (float)clientSize.X / clientSize.Y : 16f / 9f;
         Matrix4 projection = Matrix4.CreateOrthographicOffCenter(-aspect, aspect, -1f, 1f, -1f, 1f);
 
         _shader.SetMatrix4("uProjection", projection);
         _shader.SetMatrix4("uView", Matrix4.Identity);
 
+        // بالليل نغمق باقي العالم شوية، وفي النهار نسيب الألوان عادية
         Vector4 worldTint = _sky.IsNight ? new Vector4(0.36f, 0.42f, 0.62f, 1f) : Vector4.One;
 
+        // الترتيب من ورا لقدام مهم عشان كل حاجة تغطي اللي وراها صح
         _sky.Draw(_shader);
         _landscape.Draw(_shader, worldTint);
         _ground.DrawBase(_shader, worldTint);

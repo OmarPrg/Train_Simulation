@@ -4,10 +4,7 @@ using OpenTK.Mathematics;
 
 namespace MyTrainJourney.Scene;
 
-/// <summary>
-/// One reusable blue passenger/cargo carriage (body + roof + 3 windows + front coupler),
-/// centered at X = 0 so we can draw as many carriages as we want using uModel.
-/// </summary>
+// عربة واحدة معمولة عند X = 0 عشان نرسمها كذا مرة بـ uModel بدل ما نكرر الكود
 public sealed class Carriage : IDisposable
 {
     private const float RailY = Track.RailY;
@@ -85,6 +82,7 @@ public sealed class Carriage : IDisposable
 
     public void Draw(Shader shader, float centerX, Vector4 worldTint, bool isNight)
     {
+        // بننقل العربة لمكان centerX ونرسمها، وبالليل نسيب الشبابيك منورة بلونها الأصلي
         shader.SetMatrix4("uModel", Shapes.CreateModelMatrix2D(new Vector2(centerX, 0f)));
         shader.SetVector4("uColorTint", worldTint);
         _bodyAndRoofMesh.Draw();
@@ -103,6 +101,7 @@ public sealed class Carriage : IDisposable
 
     public void Dispose()
     {
+        // بنمسح ذاكرة كارت الشاشة بتاعة العربة
         _bodyAndRoofMesh.Dispose();
         _couplerMesh.Dispose();
         _dayWindowsMesh.Dispose();
