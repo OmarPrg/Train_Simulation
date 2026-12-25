@@ -64,6 +64,18 @@ public sealed class ShapeMesh : IDisposable
 // دوال مساعدة للدواير والبيضويات ومصفوفة التحريك/الدوران/التكبير
 public static class Shapes
 {
+    // دالة مساعدة لرسم خط مستقيم (بلون واحد أو متدرج)
+    public static ShapeMesh CreateLine(Vector2 start, Vector2 end, Vector4 color)
+        => CreateLine(start, end, color, color);
+
+    public static ShapeMesh CreateLine(Vector2 start, Vector2 end, Vector4 startColor, Vector4 endColor)
+    {
+        var data = new List<float>(2 * ShapeMesh.FloatsPerVertex);
+        AddVertex(data, start, startColor);
+        AddVertex(data, end, endColor);
+        return new ShapeMesh(data.ToArray(), PrimitiveType.Lines);
+    }
+
     public static ShapeMesh CreateCircle(
         Vector2 center,
         float radius,

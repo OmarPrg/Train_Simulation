@@ -1,0 +1,10 @@
+Audio Assets Attribution & License
+==================================
+
+All WAV audio assets included in Assets/Audio/ are derived from Creative Commons Zero (CC0 1.0 Public Domain) recordings on the Internet Archive:
+
+1. train_move.wav
+   - Source: "R20-40-Constant Steam Train.wav" from Red Library: Trains
+   - URL: https://archive.org/details/Red_Library_Trains
+   - License: CC0 1.0 Universal (Public Domain Dedication) — https://creativecommons.org/publicdomain/zero/1.0/
+   - Processing: Trimmed to a 6.0s seamless loop and resampled to 22050 Hz 16-bit mono PCM WAV.

@@ -13,6 +13,7 @@ public sealed class SmokeSystem : IDisposable
         public float Age;
         public float MaxLife;
         public float BaseScale;
+        public float BaseAlpha;
     }
 
     private static readonly Vector2 ChimneyTip = new(0.365f, Track.RailY + 0.285f);
@@ -35,24 +36,23 @@ public sealed class SmokeSystem : IDisposable
     public void Update(float dt, float throttle, float trainSpeed)
     {
         // تزامن الدخان مع قوة المحرك (Throttle):
-        // - لما المحرك مطفي (0): يوقف خروج الدخان الجديد
-        // - لما المحرك عالي (1): يطلع دخان أسرع، أكبر، وباندفاع أعلى!
-        if (throttle > 0.02f)
+        // - لما المحرك على 0 (واقف): يطلع دخان خفيف وبسيط كأنه شغال على الـ idle
+        // - لما المحرك عالي (1): يطلع دخان أسرع، أكبر، وأتقل وباندفاع أعلى!
+        float throttleLevel = Math.Clamp(throttle, 0f, 1f);
+        float spawnInterval = Math.Clamp(0.58f - throttleLevel * 0.50f, 0.07f, 0.58f);
+        _spawnTimer -= dt;
+        if (_spawnTimer <= 0f)
         {
-            float spawnInterval = Math.Clamp(0.42f - throttle * 0.34f, 0.07f, 0.42f);
-            _spawnTimer -= dt;
-            if (_spawnTimer <= 0f)
+            _spawnTimer = spawnInterval;
+            float randomSpread = (float)(_rng.NextDouble() - 0.5) * 0.05f;
+            _puffs.Add(new SmokePuff
             {
-                _spawnTimer = spawnInterval;
-                float randomSpread = (float)(_rng.NextDouble() - 0.5) * 0.05f;
-                _puffs.Add(new SmokePuff
-                {
-                    Position = ChimneyTip,
-                    Velocity = new Vector2(randomSpread, 0.14f + throttle * 0.28f),
-                    MaxLife = 1.1f + throttle * 0.6f,
-                    BaseScale = 0.55f + throttle * 0.75f
-                });
-            }
+                Position = ChimneyTip,
+                Velocity = new Vector2(randomSpread, 0.12f + throttleLevel * 0.30f),
+                MaxLife = 0.95f + throttleLevel * 0.75f,
+                BaseScale = 0.40f + throttleLevel * 0.90f,
+                BaseAlpha = 0.42f + throttleLevel * 0.38f
+            });
         }
 
         // تحديث كل سحابة دخان موجودة وحذف المنتهية
@@ -72,15 +72,21 @@ public sealed class SmokeSystem : IDisposable
         }
     }
 
-    public void Draw(Shader shader, Vector4 worldTint)
+    public void Draw(Shader shader, Vector4 worldTint, float trainSpeed)
     {
+        // إمالة (Shearing) للدخان لورا حسب سرعة القطار باستخدام مصفوفة uModel في الـ Vertex Shader
+        float shearX = -Math.Clamp(trainSpeed * 0.25f, 0f, 0.70f);
+
         foreach (var puff in _puffs)
         {
             float t = puff.Age / puff.MaxLife;
             float scale = puff.BaseScale * (0.65f + t * 2.0f);
-            float alpha = (1f - t) * 0.80f;
+            float alpha = (1f - t) * puff.BaseAlpha;
 
-            shader.SetMatrix4("uModel", Shapes.CreateModelMatrix2D(puff.Position, scale: new Vector2(scale)));
+            shader.SetMatrix4("uModel", Shapes.CreateModelMatrix2D(
+                puff.Position,
+                scale: new Vector2(scale),
+                shearX: shearX * t));
             shader.SetVector4("uColorTint", new Vector4(worldTint.X, worldTint.Y, worldTint.Z, alpha));
             _puffMesh.Draw();
         }

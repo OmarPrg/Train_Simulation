@@ -1,15 +1,15 @@
 #version 330 core
 
-// كل نقطة جاية من الـ VBO فيها مكان (0) ولون (1)
+// Per-vertex attributes from VBO: position (0) and color (1)
 layout (location = 0) in vec3 aPosition;
 layout (location = 1) in vec4 aColor;
 
-// مصفوفات التحويل: مكان الشكل -> مكان الكاميرا -> الشاشة
+// Transformation matrices: local -> world -> camera -> clip space
 uniform mat4 uModel;
 uniform mat4 uView;
 uniform mat4 uProjection;
 
-// لون بنضربه في لون النقط عشان نغمق بالليل أو نغير الشفافية
+// Tint color for day/night dimming and alpha fade
 uniform vec4 uColorTint;
 
 out vec4 vColor;

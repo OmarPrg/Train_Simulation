@@ -39,13 +39,11 @@ public sealed class Carriage : IDisposable
         };
         _bodyAndRoofMesh = new ShapeMesh(bodyVerts, PrimitiveType.Triangles);
 
-        // وصلة أمامية لربط العربة باللي قدامها
-        float[] couplerVerts =
-        {
-            0.13f, RailY + 0.065f, 0f,  0.22f, 0.24f, 0.28f, 1f,
-            0.21f, RailY + 0.065f, 0f,  0.22f, 0.24f, 0.28f, 1f,
-        };
-        _couplerMesh = new ShapeMesh(couplerVerts, PrimitiveType.Lines);
+        // وصلة أمامية لربط العربة باللي قدامها (باستخدام Shapes.CreateLine)
+        _couplerMesh = Shapes.CreateLine(
+            new Vector2(0.13f, RailY + 0.065f),
+            new Vector2(0.21f, RailY + 0.065f),
+            new Vector4(0.22f, 0.24f, 0.28f, 1f));
 
         // 3 شبابيك متوزعة جوا العربة
         float[] winLefts = { -0.10f, -0.02f, 0.06f };

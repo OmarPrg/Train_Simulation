@@ -71,7 +71,7 @@ public sealed class TrainScene : IDisposable
         _ground.DrawBase(_shader, worldTint);
         _track.Draw(_shader, worldTint);
         _train.Draw(_shader, worldTint, _sky.IsNight);
-        _smoke.Draw(_shader, worldTint);
+        _smoke.Draw(_shader, worldTint, _physics.Speed);
         _ground.DrawGrass(_shader, worldTint);
     }
 

@@ -103,13 +103,11 @@ public sealed class SteamTrain : IDisposable
         };
         _capsMesh = new ShapeMesh(capsVertices, PrimitiveType.Triangles);
 
-        // خط ذهبي على جنب المرجل
-        float[] brassVerts =
-        {
-            0.23f, RailY + 0.115f, 0f,  0.95f, 0.78f, 0.24f, 1f,
-            0.41f, RailY + 0.115f, 0f,  0.95f, 0.78f, 0.24f, 1f,
-        };
-        _brassLineMesh = new ShapeMesh(brassVerts, PrimitiveType.Lines);
+        // خط ذهبي على جنب المرجل (باستخدام Shapes.CreateLine)
+        _brassLineMesh = Shapes.CreateLine(
+            new Vector2(0.23f, RailY + 0.115f),
+            new Vector2(0.41f, RailY + 0.115f),
+            new Vector4(0.95f, 0.78f, 0.24f, 1f));
 
         // 4. القبة الذهبية + الكشاف + مخروط النور + شباك الكابينة
         _domeMesh = Shapes.CreateEllipse(

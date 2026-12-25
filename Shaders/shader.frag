@@ -5,6 +5,6 @@ out vec4 FragColor;
 
 void main()
 {
-    // بياخد اللون المتدرج زي ما هو ويطلعه على الشاشة
+    // Output the interpolated vertex color directly
     FragColor = vColor;
 }
